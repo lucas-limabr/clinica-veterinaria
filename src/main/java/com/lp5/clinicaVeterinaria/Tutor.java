@@ -1,7 +1,14 @@
 package com.lp5.clinicaVeterinaria;
 
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
 import java.time.LocalDate;
 
+@AllArgsConstructor
+@NoArgsConstructor
+@Data
 public class Tutor implements Subscriber {
     private String nome;
     private String telefone;

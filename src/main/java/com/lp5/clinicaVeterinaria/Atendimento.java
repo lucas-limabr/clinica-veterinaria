@@ -1,7 +1,14 @@
 package com.lp5.clinicaVeterinaria;
 
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
 import java.math.BigDecimal;
 
+@AllArgsConstructor
+@NoArgsConstructor
+@Data
 public class Atendimento implements Servico {
     private BigDecimal valorTotal;
 
