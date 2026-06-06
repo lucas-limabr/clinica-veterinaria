@@ -1,22 +1,19 @@
 package com.lp5.clinicaVeterinaria;
 
 public abstract class SituacaoAtendimento {
-    public boolean agendar()
+    public boolean agendar(Atendimento atendimento) {return false;}
+
+    public boolean cancelar(Atendimento atendimento)
     {
         return false;
     }
 
-    public boolean cancelar()
+    public boolean atender(Atendimento atendimento)
     {
         return false;
     }
 
-    public boolean atender()
-    {
-        return false;
-    }
-
-    public boolean finalizar()
+    public boolean finalizar(Atendimento atendimento)
     {
         return false;
     }

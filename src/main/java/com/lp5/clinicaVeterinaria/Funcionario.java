@@ -4,15 +4,15 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-@AllArgsConstructor
 @NoArgsConstructor
 @Data
-public class Funcionario implements Subscriber{
-    private String nome;
-    private String cargo;
+public abstract class Funcionario {
+    protected String nome;
+    protected String cargo;
+    protected String ultimaNotificacao;
 
-    @Override
-    public void update(SituacaoAtendimento context) {
-
+    public Funcionario(String nome, String cargo) {
+        this.nome = nome;
+        this.cargo = cargo;
     }
 }
