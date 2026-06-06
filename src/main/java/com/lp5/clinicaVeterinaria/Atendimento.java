@@ -12,6 +12,8 @@ import java.math.BigDecimal;
 public class Atendimento implements Servico {
     private BigDecimal valorTotal;
 
+    private IFormaPagamento formaPagamento;
+
     public boolean agendar()
     {
         return false;
@@ -30,6 +32,11 @@ public class Atendimento implements Servico {
     public boolean finalizar()
     {
         return false;
+    }
+
+    public String processarPagamento()
+    {
+        return formaPagamento.processarPagamento();
     }
 
     @Override
