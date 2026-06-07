@@ -2,8 +2,16 @@ package com.lp5.clinicaVeterinaria;
 
 public class Recepcionista extends Funcionario implements SubscriberAtendFinalizado {
 
-    public Recepcionista(String nome, String cargo) {
+    public Recepcionista(String nome, String cargo, Funcionario setorSuperior) {
         super(nome, cargo);
+        super.responsabilidadeFuncional.add(Agendado.getSituacaoAtendimento());
+        super.responsabilidadeFuncional.add(Cancelado.getSituacaoAtendimento());
+        super.setorSuperior = setorSuperior;
+    }
+
+    @Override
+    public String getDescricaoSetor() {
+        return "Setor responsável: Recepção";
     }
 
     @Override
