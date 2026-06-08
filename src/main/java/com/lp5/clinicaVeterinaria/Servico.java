@@ -3,6 +3,6 @@ package com.lp5.clinicaVeterinaria;
 import java.math.BigDecimal;
 
 public interface Servico {
-    BigDecimal valorFinal();
+    BigDecimal valorTotal();
     String getDescricao();
 }

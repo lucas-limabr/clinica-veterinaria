@@ -3,10 +3,11 @@ package com.lp5.clinicaVeterinaria;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 
 import static org.junit.jupiter.api.Assertions.*;
+
 
 class AtendimentoTest {
 
@@ -17,6 +18,14 @@ class AtendimentoTest {
     Tutor tutor;
     Veterinario veterinario;
     Recepcionista recepcionista;
+
+    ItemServico itemServico;
+    Animal animal;
+    ServicoVeterinario servicoVeterinario;
+    AtendDomiciliar atendDomiciliar;
+    Banho banho;
+    AcrescimoFixo acrescimoFixo;
+    DescontoPercentual descontoPercentual;
 
     @BeforeEach
     void setUp() {
@@ -169,4 +178,87 @@ class AtendimentoTest {
         atendimento.atender();
         assertNull(tutor.getUltimaNotificacao());
     }
+
+    //DECORATOR
+    @Test
+    void deveRetornarValorTotalDeUmAtendimentoSemServicoExtra() {
+        servicoVeterinario = new ServicoVeterinario("Cirurgia de castração", new BigDecimal("200.0"));
+        animal = new Animal("Bita", "Fox paulistinha", "cachorro", 10.0, 50, false);
+        itemServico = new ItemServico(veterinario, servicoVeterinario, animal, atendimento);
+        assertEquals(new BigDecimal("200.0"), atendimento.getValorTotal());
+    }
+
+    @Test
+    void deveRetornarValorTotalAtendimentoComServicoAtendDomiciliar() {
+        servicoVeterinario = new ServicoVeterinario("Cirurgia de castração", new BigDecimal("200.0"));
+        animal = new Animal("Bita", "Fox paulistinha", "cachorro", 10.0, 50, false);
+        itemServico = new ItemServico(veterinario, servicoVeterinario, animal, atendimento);
+
+        atendDomiciliar = new AtendDomiciliar(atendimento);
+        acrescimoFixo = new AcrescimoFixo();
+        atendDomiciliar.setTaxa(new BigDecimal("20.0"));
+        atendDomiciliar.setCalculoCommand(acrescimoFixo);
+
+        assertEquals(new BigDecimal("220.0"), atendDomiciliar.valorTotal());
+    }
+
+    @Test
+    void deveRetornarValorTotalAtendimentoComServicoDeBanho() {
+        servicoVeterinario = new ServicoVeterinario("Cirurgia de castração", new BigDecimal("200.0"));
+        animal = new Animal("Bita", "Fox paulistinha", "cachorro", 10.0, 50, false);
+        itemServico = new ItemServico(veterinario, servicoVeterinario, animal, atendimento);
+
+        banho = new Banho(atendimento);
+        acrescimoFixo = new AcrescimoFixo();
+        banho.setValor(new BigDecimal("15.0"));
+        banho.setCalculoCommand(acrescimoFixo);
+
+        assertEquals(new BigDecimal("215.0"), banho.valorTotal());
+    }
+
+    @Test
+    void deveRetornarValorTotalAtendimentoComServicoAtendDomiciliarEBanho() {
+        servicoVeterinario = new ServicoVeterinario("Cirurgia de castração", new BigDecimal("200.0"));
+        animal = new Animal("Bita", "Fox paulistinha", "cachorro", 10.0, 50, false);
+        itemServico = new ItemServico(veterinario, servicoVeterinario, animal, atendimento);
+
+        atendDomiciliar = new AtendDomiciliar(atendimento);
+        banho = new Banho(atendDomiciliar);
+        atendDomiciliar.setTaxa(new BigDecimal("20.0"));
+        banho.setValor(new BigDecimal("10.0"));
+        acrescimoFixo = new AcrescimoFixo();
+        banho.setCalculoCommand(acrescimoFixo);
+        atendDomiciliar.setCalculoCommand(acrescimoFixo);
+
+        assertEquals(new BigDecimal("230.0"), banho.valorTotal());
+    }
+
+    @Test
+    void deveRetornarValorTotalAtendimentoComDescontoAnimalAdotado() {
+        servicoVeterinario = new ServicoVeterinario("Cirurgia de castração", new BigDecimal("200.0"));
+        animal = new Animal("Bita", "Fox paulistinha", "cachorro", 10.0, 50, true);
+        animal.setDescontoAnimalAdotado(new BigDecimal("10.0"));
+        itemServico = new ItemServico(veterinario, servicoVeterinario, animal, atendimento);
+
+        assertEquals(new BigDecimal("190.0"), atendimento.valorTotal());
+    }
+
+    @Test
+    void deveRetornarDescricaoAtendimentoComServicoAtendDomiciliarEBanho() {
+        servicoVeterinario = new ServicoVeterinario("Cirurgia de castração", new BigDecimal("200.0"));
+        animal = new Animal("Bita", "Fox paulistinha", "cachorro", 10.0, 50, false);
+        itemServico = new ItemServico(veterinario, servicoVeterinario, animal, atendimento);
+
+        atendDomiciliar = new AtendDomiciliar(atendimento);
+        banho = new Banho(atendDomiciliar);
+        atendDomiciliar.setTaxa(new BigDecimal("20.0"));
+        banho.setValor(new BigDecimal("10.0"));
+        acrescimoFixo = new AcrescimoFixo();
+        banho.setCalculoCommand(acrescimoFixo);
+        atendDomiciliar.setCalculoCommand(acrescimoFixo);
+
+        assertEquals("Cirurgia de castração  + Atendimento domiciliar + Banho pós-consulta", banho.getDescricao());
+    }
+
+    //COMMAND
 }

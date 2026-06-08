@@ -1,20 +1,26 @@
 package com.lp5.clinicaVeterinaria;
 
+import lombok.AllArgsConstructor;
+
 import java.math.BigDecimal;
 
-public abstract class ServicosDecorator implements Servico{
+@AllArgsConstructor
+public abstract class ServicosDecorator implements Servico {
+
+    private Servico servico;
+
     protected abstract BigDecimal getValorAdicional(BigDecimal valorBase);
+
     protected abstract String getDescricaoDecorator();
 
-    protected abstract BigDecimal getDesconto(BigDecimal valorBase);
-
     @Override
-    public BigDecimal valorFinal() {
-        return null;
+    public BigDecimal valorTotal() {
+        BigDecimal valorBase = this.servico.valorTotal();
+        return this.getValorAdicional(valorBase);
     }
 
     @Override
     public String getDescricao() {
-        return "";
+        return this.servico.getDescricao() + " + "+ this.getDescricaoDecorator();
     }
 }

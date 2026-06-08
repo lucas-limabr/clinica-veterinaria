@@ -12,6 +12,7 @@ import java.util.List;
 @Data
 public class Atendimento implements Servico {
     private Long id = 0L;
+    private StringBuilder descricaoServico = new StringBuilder();
     private BigDecimal valorTotal;
     private IFormaPagamento formaPagamento;
     private List<SubscriberEmAtendimento> subscribersEmAtendimento = new ArrayList<>();
@@ -19,6 +20,7 @@ public class Atendimento implements Servico {
     private List<SubscriberAtendFinalizado> subscribersAtendFinalizado = new ArrayList<>();
     private SituacaoAtendimento situacaoAtendimento = Agendado.getSituacaoAtendimento();
     private Tutor tutor;
+    private List<Animal> animais = new ArrayList<>();
 
     public Atendimento() {
         this.id++;
@@ -58,19 +60,23 @@ public class Atendimento implements Servico {
         return false;
     }
 
-
     public String processarPagamento() {
         return formaPagamento.processarPagamento();
     }
 
     @Override
-    public BigDecimal valorFinal() {
-        return null;
+    public BigDecimal valorTotal() {
+        for (Animal animal : animais) {
+            if (animal.isAdotado()) {
+                return this.valorTotal.subtract(animal.getDescontoAnimalAdotado());
+            }
+        }
+        return this.valorTotal;
     }
 
     @Override
     public String getDescricao() {
-        return "";
+        return this.descricaoServico.toString();
     }
 
     public boolean addSubscriberEmAtendimento(SubscriberEmAtendimento subscriber) {
@@ -95,5 +101,9 @@ public class Atendimento implements Servico {
 
     public boolean removeSubscriberAtendFinalizado(SubscriberAtendFinalizado subscriber) {
         return subscribersAtendFinalizado.remove(subscriber);
+    }
+
+    public boolean addAnimal(Animal animal) {
+        return animais.add(animal);
     }
 }
