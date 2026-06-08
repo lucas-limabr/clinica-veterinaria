@@ -12,6 +12,10 @@ public class EmAtendimento extends SituacaoAtendimento {
 
     public boolean finalizar(Atendimento atendimento) {
         atendimento.setSituacaoAtendimento(Finalizado.getSituacaoAtendimento());
+        for(Subscriber item : atendimento)
+        {
+            item.update(Finalizado.getSituacaoAtendimento(), atendimento);
+        }
         return true;
     }
 }

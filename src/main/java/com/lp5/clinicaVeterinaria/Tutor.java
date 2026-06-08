@@ -9,7 +9,7 @@ import java.time.LocalDate;
 @AllArgsConstructor
 @NoArgsConstructor
 @Data
-public class Tutor implements SubscriberEmAtendimento {
+public class Tutor implements Subscriber {
     private String nome;
     private String telefone;
     private String email;
@@ -32,7 +32,15 @@ public class Tutor implements SubscriberEmAtendimento {
     }
 
     @Override
-    public void updateEmAtendimento(Atendimento atendimento) {
+    public void update(EmAtendimento emAtendimento, Atendimento atendimento) {
         this.ultimaNotificacao = "Olá cliente " + this.getNome() + "! O seu atendimento de número " + atendimento.getId() + " foi iniciado";
+    }
+
+    @Override
+    public void update(Cancelado cancelado, Atendimento atendimento) {
+    }
+
+    @Override
+    public void update(Finalizado finalizado, Atendimento atendimento) {
     }
 }

@@ -122,50 +122,50 @@ class AtendimentoTest {
     //OBSERVER
     @Test
     void deveTornarTutorAssinanteDaAcaoEmAtendimento() {
-        assertTrue(atendimento.addSubscriberEmAtendimento(tutor));
+        assertTrue(atendimento.addSubscriber(tutor));
     }
 
     @Test
     void deveTornarVeterinarioAssinanteDaAcaoAtendimentoCancelado() {
-        assertTrue(atendimento.addSubscriberAtendCancelado(veterinario));
+        assertTrue(atendimento.addSubscriber(veterinario));
     }
 
     @Test
     void deveTornarRecepcionistaAssinanteDaAcaoAtendimentoFinalizado() {
-        assertTrue(atendimento.addSubscriberAtendFinalizado(recepcionista));
+        assertTrue(atendimento.addSubscriber(recepcionista));
     }
 
     @Test
     void deveNotificarTutorQuandoAtendimentoIniciado() {
-        atendimento.addSubscriberEmAtendimento(tutor);
+        atendimento.addSubscriber(tutor);
         atendimento.atender();
         assertEquals("Olá cliente Lucas! O seu atendimento de número 1 foi iniciado", tutor.getUltimaNotificacao());
     }
 
     @Test
     void naoDeveNotificarVeterinarioQuandoAtendimentoIniciado() {
-        atendimento.addSubscriberAtendCancelado(veterinario);
+        atendimento.addSubscriber(veterinario);
         atendimento.atender();
         assertNull(veterinario.getUltimaNotificacao());
     }
 
     @Test
     void naoDeveNotificarRecepcionistaQuandoAtendimentoIniciado() {
-        atendimento.addSubscriberAtendFinalizado(recepcionista);
+        atendimento.addSubscriber(recepcionista);
         atendimento.atender();
         assertNull(recepcionista.getUltimaNotificacao());
     }
 
     @Test
     void deveNotificarVeterinarioQuandoAtendimentoCancelado() {
-        atendimento.addSubscriberAtendCancelado(veterinario);
+        atendimento.addSubscriber(veterinario);
         atendimento.cancelar();
         assertEquals("Olá Luis! O atendimento de número 1 associado ao cliente Lucas foi cancelado", veterinario.getUltimaNotificacao());
     }
 
     @Test
     void deveNotificarRecepcionistaQuandoAtendimentoConcluido() {
-        atendimento.addSubscriberAtendFinalizado(recepcionista);
+        atendimento.addSubscriber(recepcionista);
         atendimento.atender();
         atendimento.finalizar();
         assertEquals("Olá Maria! O atendimento de número 1 associado ao cliente Lucas foi finalizado", recepcionista.getUltimaNotificacao());
@@ -173,8 +173,8 @@ class AtendimentoTest {
 
     @Test
     void naoDeveNotificarTutorQuandoAEleNaoEMaisAssinante() {
-        atendimento.addSubscriberEmAtendimento(tutor);
-        atendimento.removeSubscriberEmAtendimento(tutor);
+        atendimento.addSubscriber(tutor);
+        atendimento.removeSubscriber(tutor);
         atendimento.atender();
         assertNull(tutor.getUltimaNotificacao());
     }

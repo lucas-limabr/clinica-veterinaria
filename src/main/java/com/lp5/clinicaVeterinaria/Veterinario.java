@@ -1,8 +1,6 @@
 package com.lp5.clinicaVeterinaria;
 
-import lombok.Data;
-
-public class Veterinario extends Funcionario implements SubscriberAtendCancelado {
+public class Veterinario extends Funcionario implements Subscriber {
     public Veterinario(String nome, String cargo, Funcionario setorSuperior) {
         super(nome, cargo);
         super.responsabilidadeFuncional.add(EmAtendimento.getSituacaoAtendimento());
@@ -11,12 +9,20 @@ public class Veterinario extends Funcionario implements SubscriberAtendCancelado
     }
 
     @Override
-    public void updateAtendCancelado(Atendimento atendimento) {
+    public String getDescricaoSetor() {
+        return "Setor responsável: Veterinário";
+    }
+
+    @Override
+    public void update(EmAtendimento emAtendimento, Atendimento atendimento) {
+    }
+
+    @Override
+    public void update(Cancelado cancelado, Atendimento atendimento) {
         this.ultimaNotificacao = "Olá " + this.getNome() + "! O atendimento de número " + atendimento.getId() + " associado ao cliente " + atendimento.getTutor().getNome() + " foi cancelado";
     }
 
     @Override
-    public String getDescricaoSetor() {
-        return "Setor responsável: Veterinário";
+    public void update(Finalizado finalizado, Atendimento atendimento) {
     }
 }
