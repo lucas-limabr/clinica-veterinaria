@@ -34,8 +34,8 @@ class AtendimentoTest {
     void setUp() {
         atendimento = new Atendimento();
         tutor = new Tutor("Lucas", "32856790", "kuc@gmail.com", LocalDate.of(1998, 5, 20), "12345");
-        veterinario = new Veterinario("Luis", "Veterinário", null);
-        recepcionista = new Recepcionista("Maria", "Recepcionista", veterinario);
+        veterinario = new Veterinario("Luis", "Veterinário");
+        recepcionista = new Recepcionista("Maria", "Recepcionista");
         atendimento.setTutor(tutor);
     }
 
