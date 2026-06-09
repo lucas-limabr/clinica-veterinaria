@@ -24,7 +24,10 @@ class AtendimentoTest {
     ServicoVeterinario servicoVeterinario;
     AtendDomiciliar atendDomiciliar;
     Banho banho;
+
     AcrescimoFixo acrescimoFixo;
+    AcrescimoPercentual acrescimoPercentual;
+    DescontoFixo descontoFixo;
     DescontoPercentual descontoPercentual;
 
     @BeforeEach
@@ -199,7 +202,7 @@ class AtendimentoTest {
         atendDomiciliar.setTaxa(new BigDecimal("20.0"));
         atendDomiciliar.setCalculoCommand(acrescimoFixo);
 
-        assertEquals(new BigDecimal("220.0"), atendDomiciliar.valorTotal());
+        assertEquals(new BigDecimal("220.00"), atendDomiciliar.valorTotal());
     }
 
     @Test
@@ -213,7 +216,7 @@ class AtendimentoTest {
         banho.setValor(new BigDecimal("15.0"));
         banho.setCalculoCommand(acrescimoFixo);
 
-        assertEquals(new BigDecimal("215.0"), banho.valorTotal());
+        assertEquals(new BigDecimal("215.00"), banho.valorTotal());
     }
 
     @Test
@@ -230,17 +233,7 @@ class AtendimentoTest {
         banho.setCalculoCommand(acrescimoFixo);
         atendDomiciliar.setCalculoCommand(acrescimoFixo);
 
-        assertEquals(new BigDecimal("230.0"), banho.valorTotal());
-    }
-
-    @Test
-    void deveRetornarValorTotalAtendimentoComDescontoAnimalAdotado() {
-        servicoVeterinario = new ServicoVeterinario("Cirurgia de castração", new BigDecimal("200.0"));
-        animal = new Animal("Bita", "Fox paulistinha", "cachorro", 10.0, 50, true);
-        animal.setDescontoAnimalAdotado(new BigDecimal("10.0"));
-        itemServico = new ItemServico(veterinario, servicoVeterinario, animal, atendimento);
-
-        assertEquals(new BigDecimal("190.0"), atendimento.valorTotal());
+        assertEquals(new BigDecimal("230.00"), banho.valorTotal());
     }
 
     @Test
@@ -261,4 +254,53 @@ class AtendimentoTest {
     }
 
     //COMMAND
+    @Test
+    void deveCalcularCorretamenteAcrescimoPercentual() {
+        BigDecimal valorBase = new BigDecimal("100.0");
+        BigDecimal acrescimo = new BigDecimal("0.10");
+
+        acrescimoPercentual = new AcrescimoPercentual();
+        atendDomiciliar = new AtendDomiciliar(atendimento);
+        atendDomiciliar.setTaxa(acrescimo);
+        atendDomiciliar.setCalculoCommand(acrescimoPercentual);
+        assertEquals(new BigDecimal("110.00"), atendDomiciliar.getValorAdicional(valorBase));
+    }
+
+    @Test
+    void deveCalcularCorretamenteAcrescimoFixo() {
+        BigDecimal valorBase = new BigDecimal("100.0");
+        BigDecimal acrescimo = new BigDecimal("15.0");
+
+        acrescimoFixo = new AcrescimoFixo();
+        atendDomiciliar = new AtendDomiciliar(atendimento);
+        atendDomiciliar.setTaxa(acrescimo);
+        atendDomiciliar.setCalculoCommand(acrescimoFixo);
+        assertEquals(new BigDecimal("115.00"), atendDomiciliar.getValorAdicional(valorBase));
+    }
+
+    @Test
+    void deveCalcularCorretamenteDescontoPercentualQuandoAnimalAdotado() {
+        servicoVeterinario = new ServicoVeterinario("Cirurgia de castração", new BigDecimal("200.0"));
+        animal = new Animal("Bita", "Fox paulistinha", "cachorro", 10.0, 50, true);
+        animal.setDescontoAnimalAdotado(new BigDecimal("0.10"));
+
+        itemServico = new ItemServico(veterinario, servicoVeterinario, animal, atendimento);
+        descontoPercentual = new DescontoPercentual();
+        atendimento.setCalculoCommand(descontoPercentual);
+
+        assertEquals(new BigDecimal("180.00"), atendimento.valorTotal());
+    }
+
+    @Test
+    void deveCalcularCorretamenteDescontoFixoQuandoAnimalAdotado() {
+        servicoVeterinario = new ServicoVeterinario("Cirurgia de castração", new BigDecimal("200.0"));
+        animal = new Animal("Bita", "Fox paulistinha", "cachorro", 10.0, 50, true);
+        animal.setDescontoAnimalAdotado(new BigDecimal("10.0"));
+
+        itemServico = new ItemServico(veterinario, servicoVeterinario, animal, atendimento);
+        descontoFixo = new DescontoFixo();
+        atendimento.setCalculoCommand(descontoFixo);
+
+        assertEquals(new BigDecimal("190.00"), atendimento.valorTotal());
+    }
 }

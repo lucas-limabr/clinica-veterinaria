@@ -2,6 +2,7 @@ package com.lp5.clinicaVeterinaria;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.With;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -19,6 +20,7 @@ public class Atendimento implements Servico, Iterable<Subscriber> {
     private List<Subscriber> subscribers = new ArrayList<>();
     private Tutor tutor;
     private List<Animal> animais = new ArrayList<>();
+    private CalculoCommand calculoCommand;
 
     public Atendimento() {
         this.id++;
@@ -48,7 +50,7 @@ public class Atendimento implements Servico, Iterable<Subscriber> {
     public BigDecimal valorTotal() {
         for (Animal animal : animais) {
             if (animal.isAdotado()) {
-                return this.valorTotal.subtract(animal.getDescontoAnimalAdotado());
+                return this.calculoCommand.calcula(this.valorTotal, animal.getDescontoAnimalAdotado());
             }
         }
         return this.valorTotal;
